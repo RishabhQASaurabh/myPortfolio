@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishabh Saurabh | Performance Testing Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121a;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(18, 18, 26, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .neon-border {
+            position: relative;
+        }
+        
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple), var(--neon-cyan));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .neon-border:hover::before {
+            opacity: 1;
+        }
+        
+        .skill-tag {
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(0, 243, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .timeline-line {
+            background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple));
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 20s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+        
+        .chart-bar {
+            transition: width 1.5s ease-out;
+        }
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-purple);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-cyan);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(12px, 9999px, 52px, 0); }
+            20% { clip: rect(65px, 9999px, 91px, 0); }
+            40% { clip: rect(26px, 9999px, 6px, 0); }
+            60% { clip: rect(82px, 9999px, 41px, 0); }
+            80% { clip: rect(19px, 9999px, 73px, 0); }
+            100% { clip: rect(54px, 9999px, 17px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 33px, 0); }
+            40% { clip: rect(89px, 9999px, 12px, 0); }
+            60% { clip: rect(33px, 9999px, 65px, 0); }
+            80% { clip: rect(91px, 9999px, 44px, 0); }
+            100% { clip: rect(6px, 9999px, 82px, 0); }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Animated Background Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold gradient-text">RS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#experience" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Experience</a>
+                        <a href="#skills" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Skills</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Projects</a>
+                        <a href="#contact" class="bg-cyan-500/20 text-cyan-400 border border-cyan-500/50 hover:bg-cyan-500/30 px-4 py-2 rounded-full text-sm font-medium transition-all">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block text-gray-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="block text-gray-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#experience" class="block text-gray-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">Experience</a>
+                <a href="#skills" class="block text-gray-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#projects" class="block text-gray-300 hover:text-white px-3 py-2 rounded-md text-base font-medium">Projects</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-cyan-500/10 via-purple-500/5 to-transparent"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="hero-content opacity-0 translate-y-10">
+                <p class="text-cyan-400 font-mono text-sm tracking-widest uppercase mb-4">Performance Testing Engineer</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 glitch" data-text="Rishabh Saurabh">
+                    Rishabh Saurabh
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-8 leading-relaxed">
+                    Optimizing systems at scale • 4+ Years of Enterprise Performance Engineering • 
+                    <span class="text-cyan-400">Zero Escalation</span> Production Releases
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <div class="glass-card px-6 py-3 rounded-full flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium">Available for Opportunities</span>
+                    </div>
+                    <div class="glass-card px-6 py-3 rounded-full">
+                        <span class="text-sm font-medium">📍 Kolkata, India</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#contact" class="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full font-semibold text-white overflow-hidden transition-transform hover:scale-105">
+                        <span class="relative z-10">Get In Touch</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </a>
+                    <a href="#projects" class="px-8 py-4 border border-white/20 rounded-full font-semibold text-white hover:bg-white/10 transition-all">
+                        View Projects
+                    </a>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="metric-card p-6 rounded-2xl text-center transform hover:scale-105 transition-transform">
+                    <div class="text-3xl font-bold text-cyan-400 mb-1 counter" data-target="4">0</div>
+                    <div class="text-sm text-gray-400">Years Experience</div>
+                </div>
+                <div class="metric-card p-6 rounded-2xl text-center transform hover:scale-105 transition-transform">
+                    <div class="text-3xl font-bold text-purple-400 mb-1 counter" data-target="25">0</div>
+                    <div class="text-sm text-gray-400">% Efficiency Gain</div>
+                </div>
+                <div class="metric-card p-6 rounded-2xl text-center transform hover:scale-105 transition-transform">
+                    <div class="text-3xl font-bold text-pink-400 mb-1 counter" data-target="100">0</div>
+                    <div class="text-sm text-gray-400">% Uptime Delivered</div>
+                </div>
+                <div class="metric-card p-6 rounded-2xl text-center transform hover:scale-105 transition-transform">
+                    <div class="text-3xl font-bold text-green-400 mb-1">Zero</div>
+                    <div class="text-sm text-gray-400">Escalations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 reveal-left">
+                    <h2 class="text-4xl font-bold gradient-text">About Me</h2>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Performance Test Engineer specializing in <span class="text-cyan-400">API Performance Testing</span>, 
+                        <span class="text-purple-400">Cloud Migration Testing</span>, and 
+                        <span class="text-pink-400">Kafka-based systems</span>. I thrive on identifying bottlenecks 
+                        and optimizing application throughput in enterprise-scale distributed systems.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        With expertise in JMeter, NeoLoad, LoadRunner, Dynatrace Grail, DataDog, AppD and CI/CD-driven automation, 
+                        I ensure seamless production releases with zero escalations. I specialize in scalability 
+                        assessments, workload modeling, and NFR validation.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3 pt-4">
+                        <span class="px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-sm">Problem Solver</span>
+                        <span class="px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm">Team Mentor</span>
+                        <span class="px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-sm">Automation Expert</span>
+                    </div>
+                </div>
+                
+                <div class="relative reveal-right">
+                    <div class="glass-card p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                        <div class="absolute bottom-0 left-0 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl"></div>
+                        
+                        <h3 class="text-2xl font-bold mb-6 text-white">Key Achievements</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-cyan-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-gray-300">Improved processing efficiency by <strong class="text-cyan-400">18-25%</strong> through Kafka optimization</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-purple-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <span class="text-gray-300">Delivered <strong class="text-purple-400">100% system uptime</strong> through proactive monitoring</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-pink-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                                </svg>
+                                <span class="text-gray-300">Mentored team members accelerating onboarding process</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-6 h-6 text-green-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                </svg>
+                                <span class="text-gray-300">Spearheaded successful <strong class="text-green-400">cloud migration</strong> testing initiatives</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 relative bg-black/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Professional Journey</h2>
+                <p class="text-gray-400">4+ years of enterprise performance engineering excellence</p>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-1 timeline-line rounded-full"></div>
+
+                <!-- Cognizant -->
+                <div class="relative mb-12 md:mb-0 reveal-up">
+                    <div class="md:flex items-center justify-between w-full">
+                        <div class="md:w-5/12 md:text-right mb-4 md:mb-0 pl-12 md:pl-0">
+                            <div class="glass-card p-6 rounded-2xl neon-border hover:transform hover:scale-105 transition-all duration-300">
+                                <span class="text-cyan-400 font-mono text-sm">July 2025 - Present</span>
+                                <h3 class="text-xl font-bold text-white mt-2">Senior Performance Test Engineer</h3>
+                                <p class="text-purple-400 font-semibold mb-3">Cognizant</p>
+                                <ul class="text-sm text-gray-400 space-y-2">
+                                    <li>• Kafka topics performance testing (sync/async workloads)</li>
+                                    <li>• Dynatrace Grail DQL analytics & bottleneck identification</li>
+                                    <li>• NeoLoad load/stress/endurance testing</li>
+                                    <li>• 18-25% processing efficiency improvement</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-cyan-400 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-0"></div>
+                    </div>
+                </div>
+
+                <!-- Infosys -->
+                <div class="relative reveal-up">
+                    <div class="md:flex items-center justify-between w-full">
+                        <div class="md:w-5/12 mb-4 md:mb-0"></div>
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-purple-400 rounded-full border-4 border-gray-900 z-10"></div>
+                        <div class="md:w-5/12 pl-12 md:pl-0">
+                            <div class="glass-card p-6 rounded-2xl neon-border hover:transform hover:scale-105 transition-all duration-300">
+                                <span class="text-purple-400 font-mono text-sm">Feb 2022 - July 2025</span>
+                                <h3 class="text-xl font-bold text-white mt-2">Performance Test Engineer</h3>
+                                <p class="text-cyan-400 font-semibold mb-3">Infosys</p>
+                                <ul class="text-sm text-gray-400 space-y-2">
+                                    <li>• Enterprise application scalability & cloud migration testing</li>
+                                    <li>• JMeter automation in CI/CD (Jenkins/DevSecOps)</li>
+                                    <li>• Datadog, AppDynamics, Grafana monitoring</li>
+                                    <li>• Zero escalation production releases</li>
+                                </ul>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="text-xs px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">Insta Award 2022-23</span>
+                                    <span class="text-xs px-2 py-1 bg-orange-500/20 text-orange-400 rounded">RISE Award 2023-24</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Technical Arsenal</h2>
+                <p class="text-gray-400">Tools and technologies for enterprise performance engineering</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Performance Testing -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-cyan-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-cyan-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Performance Testing</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-cyan-300">JMeter</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-cyan-300">LoadRunner</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-cyan-300">NeoLoad</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-cyan-300">Postman</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-cyan-300">Fiddler</span>
+                    </div>
+                </div>
+
+                <!-- Monitoring & APM -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-purple-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-purple-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Monitoring & APM</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">Dynatrace</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">Dynatrace Grail</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">Datadog</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">AppDynamics</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">Grafana</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">Kibana</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-purple-300">PerfMon</span>
+                    </div>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-pink-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-pink-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Cloud & DevOps</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-pink-300">AWS</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-pink-300">Jenkins</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-pink-300">CI/CD</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-pink-300">GitHub</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-pink-300">Git</span>
+                    </div>
+                </div>
+
+                <!-- Automation -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-green-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-green-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">QA Automation</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-green-300">Selenium</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-green-300">WebDriver</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-green-300">POM</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-green-300">Cross-Browser</span>
+                    </div>
+                </div>
+
+                <!-- Methodologies -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-yellow-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-yellow-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Strategy & Analysis</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-yellow-300">NFR Analysis</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-yellow-300">Workload Modeling</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-yellow-300">Scalability</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-yellow-300">API Testing</span>
+                    </div>
+                </div>
+
+                <!-- Agile -->
+                <div class="glass-card p-6 rounded-2xl reveal-up group hover:border-orange-500/50 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-3 bg-orange-500/20 rounded-lg">
+                            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Leadership</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-orange-300">Agile/Scrum</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-orange-300">JIRA</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-orange-300">Team Mentoring</span>
+                        <span class="skill-tag px-3 py-1 rounded-full text-xs text-orange-300">Project Planning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proficiency Bars -->
+            <div class="mt-16 glass-card p-8 rounded-3xl reveal-up">
+                <h3 class="text-2xl font-bold mb-8 text-center gradient-text">Core Competencies</h3>
+                <div class="space-y-6 max-w-3xl mx-auto">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-300">Performance Testing & Bottleneck Analysis</span>
+                            <span class="text-sm text-cyan-400">95%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="chart-bar bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full" style="width: 0%" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-300">Dynatrace & APM Tools</span>
+                            <span class="text-sm text-purple-400">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="chart-bar bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full" style="width: 0%" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-300">CI/CD Automation & Jenkins</span>
+                            <span class="text-sm text-pink-400">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="chart-bar bg-gradient-to-r from-pink-400 to-red-500 h-2 rounded-full" style="width: 0%" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-300">Cloud Migration Testing</span>
+                            <span class="text-sm text-green-400">88%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2">
+                            <div class="chart-bar bg-gradient-to-r from-green-400 to-cyan-500 h-2 rounded-full" style="width: 0%" data-width="88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-20 relative bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-up">
+                <h2 class="text-4xl font-bold gradient-text mb-4">Featured Projects</h2>
+                <p class="text-gray-400">Enterprise-scale performance engineering initiatives</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: Kafka -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal-up group hover:transform hover:scale-105 transition-all duration-500">
+                    <div class="h-48 bg-gradient-to-br from-cyan-900/50 to-blue-900/50 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-cyan-400/30" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 3v18h18V3H3zm16 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full border border-cyan-500/30">Cognizant</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Kafka Messaging Performance</h3>
+                        <p class="text-cyan-400 text-sm mb-3">US Hospitality Company</p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Architected performance testing for synchronous/asynchronous Kafka workloads scenarios using NeoLoad, 
+                            optimizing consumer lag and broker performance using Dynatrace Grail DQL analytics.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">NeoLoad</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Dynatrace</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Kafka</span>
+                        </div>
+                        <div class="flex items-center text-green-400 text-sm">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            18-25% Efficiency Gain
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Telecom -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal-up group hover:transform hover:scale-105 transition-all duration-500">
+                    <div class="h-48 bg-gradient-to-br from-purple-900/50 to-pink-900/50 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-purple-400/30" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full border border-purple-500/30">Infosys</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Web App Performance Testing</h3>
+                        <p class="text-purple-400 text-sm mb-3">UK Telecom Company</p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            End-to-end performance testing for critical user journeys using JMeter, Grafana and AWS cloudwatch, cross-browser validation 
+                            with Selenium, CI/CD pipeline creation using Jenkins & Infosys DevSecOps Platform and network scalability optimization.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">JMeter</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Selenium</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Grafana</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">AWS cloudWatch</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">CI/CD Pipeline</span>
+                        </div>
+                        <div class="flex items-center text-green-400 text-sm">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Zero Production Issues
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Airlines -->
+                <div class="glass-card rounded-2xl overflow-hidden reveal-up group hover:transform hover:scale-105 transition-all duration-500">
+                    <div class="h-48 bg-gradient-to-br from-orange-900/50 to-red-900/50 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg class="w-20 h-20 text-orange-400/30" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <span class="px-3 py-1 bg-orange-500/20 text-orange-400 text-xs rounded-full border border-orange-500/30">Infosys</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Airlines Cloud Migration</h3>
+                        <p class="text-orange-400 text-sm mb-3">US Airlines Company</p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Spearheaded API performance testing for microservices cloud migration, 
+                            ensuring seamless transition with LoadRunner, Datadog and AppDynamics monitoring.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">LoadRunner</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Performance Center</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Datadog</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">AppDynamics</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">Kibana</span>
+                            <span class="text-xs px-2 py-1 bg-gray-800 rounded text-gray-300">AWS</span>
+                        </div>
+                        <div class="flex items-center text-green-400 text-sm">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            100% Uptime Maintained
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card p-8 rounded-3xl reveal-up">
+                <h3 class="text-2xl font-bold mb-8 text-center gradient-text">Certifications & Awards</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 mx-auto mb-3 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">Infosys Insta Award</h4>
+                        <p class="text-xs text-gray-400 mt-1">2022-23</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 mx-auto mb-3 bg-orange-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">Infosys RISE Award</h4>
+                        <p class="text-xs text-gray-400 mt-1">2023-24</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 mx-auto mb-3 bg-cyan-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">Performance Engineering Pro</h4>
+                        <p class="text-xs text-gray-400 mt-1">Infosys Certified</p>
+                    </div>
+                    <div class="text-center p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors">
+                        <div class="w-16 h-16 mx-auto mb-3 bg-purple-500/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-white text-sm">Cloud Test Engineer</h4>
+                        <p class="text-xs text-gray-400 mt-1">Infosys Certified</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card p-8 md:p-12 rounded-3xl reveal-up">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-bold gradient-text mb-4">Let's Connect</h2>
+                    <p class="text-gray-400">Open for performance engineering opportunities and collaborations</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-10">
+                    <a href="mailto:rishabh007saurabh@outlook.com" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-gray-300">Email</span>
+                        <span class="text-xs text-gray-500 mt-1 text-center break-all">rishabh007saurabh@outlook.com</span>
+                    </a>
+                    
+                    <a href="tel:+917992394737" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-gray-300">Phone</span>
+                        <span class="text-xs text-gray-500 mt-1">+91-7992394737</span>
+                    </a>
+                    
+                    <a href="https://www.linkedin.com/in/rishabh-saurabh/" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
+                        <div class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-gray-300">LinkedIn</span>
+                        <span class="text-xs text-gray-500 mt-1">Connect Profile</span>
+                    </a>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-gray-500 text-sm">📍 New Town, Kolkata, West Bengal - 700059</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-2xl font-bold gradient-text mb-4 md:mb-0">RS</div>
+            <div class="text-gray-500 text-sm">
+                © 2025 Rishabh Saurabh. Performance Testing Engineer.
+            </div>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="https://www.linkedin.com/in/rishabh-saurabh/" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                    <span class="sr-only">GitHub</span>
+                    <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Generate background particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Hero animation
+        gsap.to('.hero-content', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 0.2
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            gsap.to(counter, {
+                innerHTML: target,
+                duration: 2,
+                snap: { innerHTML: 1 },
+                scrollTrigger: {
+                    trigger: counter,
+                    start: 'top 80%',
+                    once: true
+                }
+            });
+        });
+
+        // Scroll reveal animations
+        gsap.utils.toArray('.reveal-up').forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        once: true
+                    }
+                }
+            );
+        });
+
+        gsap.utils.toArray('.reveal-left').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, x: -50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        once: true
+                    }
+                }
+            );
+        });
+
+        gsap.utils.toArray('.reveal-right').forEach(element => {
+            gsap.fromTo(element,
+                { opacity: 0, x: 50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: element,
+                        start: 'top 85%',
+                        once: true
+                    }
+                }
+            );
+        });
+
+        // Skill bars animation
+        gsap.utils.toArray('.chart-bar').forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            gsap.to(bar, {
+                width: width,
+                duration: 1.5,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: bar,
+                    start: 'top 90%',
+                    once: true
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Glitch effect randomization
+        setInterval(() => {
+            const glitch = document.querySelector('.glitch');
+            if (glitch && Math.random() > 0.95) {
+                glitch.style.animation = 'none';
+                setTimeout(() => {
+                    glitch.style.animation = '';
+                }, 100);
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
